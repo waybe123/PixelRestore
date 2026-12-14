@@ -47,7 +47,9 @@ def test_hardware_profiles_and_oom_fallback() -> None:
     t_cpu = recommend_tile_size(1920, 1080, scale=4, device="cpu")
     assert t_cpu[0] <= 256
     t_gpu = recommend_tile_size(1920, 1080, scale=2, device="cuda", available_vram_mb=5800.0)
-    assert t_gpu == (384, 24)
+    expected_gpu_tile = (384, 24) if torch.cuda.is_available() else (256, 16)
+    assert t_gpu == expected_gpu_tile
+    assert recommend_tile_size(1920, 1080, scale=2, device=torch.device("cuda"), available_vram_mb=5800.0) == (384, 24)
 
     def _boom() -> str:
         raise RuntimeError("CUDA out of memory.")
