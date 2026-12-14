@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" role="img" aria-label="PixelRestore Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="632" height="152" rx="18" fill="url(#bgGrad)" stroke="#334155" stroke-width="2"/>
+  <!-- Low-res pixelated left grid transitioning to crisp high-res diamond/grid -->
+  <g transform="translate(28, 28)">
+    <!-- Coarse LR pixels -->
+    <rect x="0" y="10" width="24" height="24" rx="3" fill="#475569"/>
+    <rect x="26" y="10" width="24" height="24" rx="3" fill="#64748b"/>
+    <rect x="0" y="36" width="24" height="24" rx="3" fill="#334155"/>
+    <rect x="26" y="36" width="24" height="24" rx="3" fill="#475569"/>
+    <rect x="0" y="62" width="24" height="24" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+    <rect x="26" y="62" width="24" height="24" rx="3" fill="#334155"/>
+    <!-- Restoration arrow -->
+    <path d="M58 48 L74 48 M68 41 L76 48 L68 55" stroke="url(#accentGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Crisp HR sub-pixel grid -->
+    <g transform="translate(84, 10)">
+      <rect x="0" y="0" width="16" height="16" rx="2" fill="#38bdf8"/>
+      <rect x="19" y="0" width="16" height="16" rx="2" fill="#60a5fa"/>
+      <rect x="38" y="0" width="16" height="16" rx="2" fill="#818cf8"/>
+      <rect x="0" y="19" width="16" height="16" rx="2" fill="#22d3ee"/>
+      <rect x="19" y="19" width="16" height="16" rx="2" fill="#34d399"/>
+      <rect x="38" y="19" width="16" height="16" rx="2" fill="#a78bfa"/>
+      <rect x="0" y="38" width="16" height="16" rx="2" fill="#38bdf8"/>
+      <rect x="19" y="38" width="16" height="16" rx="2" fill="#34d399"/>
+      <rect x="38" y="38" width="16" height="16" rx="2" fill="#10b981"/>
+      <rect x="0" y="57" width="16" height="16" rx="2" fill="#0ea5e9"/>
+      <rect x="19" y="57" width="16" height="16" rx="2" fill="#38bdf8"/>
+      <rect x="38" y="57" width="16" height="16" rx="2" fill="#34d399"/>
+    </g>
+  </g>
+  <!-- Title & subtitle -->
+  <text x="184" y="76" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="44" font-weight="800" fill="#f8fafc" letter-spacing="-0.5">
+    Pixel<tspan fill="url(#accentGrad)">Restore</tspan>
+  </text>
+  <text x="186" y="108" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="14.5" font-weight="500" fill="#94a3b8">
+    Trainable Neural Image Restoration • Super-Resolution • Denoising • Tiled Inference
+  </text>
+  <rect x="186" y="120" width="106" height="20" rx="10" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="239" y="134" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#7dd3fc">PyTorch + Safetensors</text>
+  <rect x="300" y="120" width="92" height="20" rx="10" fill="#34d399" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="346" y="134" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#6ee7b7">CPU &amp; CUDA</text>
+  <rect x="400" y="120" width="84" height="20" rx="10" fill="#818cf8" fill-opacity="0.18" stroke="#818cf8" stroke-opacity="0.45"/>
+  <text x="442" y="134" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#c7d2fe">v1.0.0</text>
+</svg>

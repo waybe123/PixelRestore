@@ -1,0 +1,5 @@
+dataset,num_images,blur,color_space,method,psnr_db,ssim,mae
+Set14,14,gaussian_k7_sigma1.5,RGB,blurred_input,25.5798,0.759072,0.033956
+Set14,14,gaussian_k7_sigma1.5,RGB,wiener_known_psf,29.0887,0.874335,0.023236
+Set14,14,gaussian_k7_sigma1.5,RGB,richardson_lucy_known_psf,23.9608,0.797485,0.034157
+Set14,14,gaussian_k7_sigma1.5,RGB,deblur_net,29.909,0.892565,0.020948

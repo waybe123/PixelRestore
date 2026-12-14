@@ -1,0 +1,38 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+.ruff_cache/
+
+# Local datasets and large model checkpoints (do not commit raw datasets or heavy binaries)
+data/
+checkpoints/
+runs/
+trained_models/
+*.safetensors
+*.onnx
+*.pt
+*.pth
+
+# Keep tracked small docs/benchmark visuals if explicitly added, ignore scratch outputs
+scratch/
+*.log
+.DS_Store
+Thumbs.db

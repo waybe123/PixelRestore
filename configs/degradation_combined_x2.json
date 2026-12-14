@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "steps": [
+    {"op": "gaussian_blur", "kernel_size": 5, "sigma": 1.0},
+    {"op": "downsample", "scale": 2, "method": "bicubic"},
+    {"op": "gaussian_noise", "sigma": 8.0}
+  ]
+}

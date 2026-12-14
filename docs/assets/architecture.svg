@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320" role="img" aria-label="PixelRestore Architecture Diagram">
+  <rect width="880" height="320" rx="14" fill="#0f172a"/>
+  <text x="440" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#f1f5f9">
+    PixelRestore Modular Architecture
+  </text>
+
+  <!-- Data & Degradation -->
+  <rect x="24" y="56" width="185" height="106" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="116" y="80" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#38bdf8">1. Dataset &amp; Degradation</text>
+  <text x="116" y="102" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">ImageDataset (SHA-256/dHash)</text>
+  <text x="116" y="120" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">Source-level Split (No Leak)</text>
+  <text x="116" y="138" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">DegradationPipeline (Seeded)</text>
+
+  <!-- Classical + Neural Models -->
+  <rect x="242" y="56" width="205" height="106" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="344" y="80" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#a5b4fc">2. Restoration Models</text>
+  <text x="344" y="102" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">SRCNN / ESPCN / ResidualSR</text>
+  <text x="344" y="120" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">DnCNN / DeblurNet / JPEG-AR</text>
+  <text x="344" y="138" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">Bicubic / NLM / Wiener / RL</text>
+
+  <!-- Training & Losses -->
+  <rect x="480" y="56" width="185" height="106" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="572" y="80" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#6ee7b7">3. Training Engine</text>
+  <text x="572" y="102" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">L1/MSE/Charbonnier/SSIM/Grad</text>
+  <text x="572" y="120" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">AdamW + AMP + GradClip</text>
+  <text x="572" y="138" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">RAM/VRAM/PSNR Monitoring</text>
+
+  <!-- Serialization & Inference -->
+  <rect x="698" y="56" width="158" height="106" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="777" y="80" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#fcd34d">4. Safe Execution</text>
+  <text x="777" y="102" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">Safetensors + SHA-256</text>
+  <text x="777" y="120" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">TiledInference (Feather)</text>
+  <text x="777" y="138" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#cbd5e1">HardwareProfile (6GB)</text>
+
+  <!-- Arrows row 1 -->
+  <path d="M209 109 L240 109 M447 109 L478 109 M665 109 L696 109" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Lower Layer: SDK, Pipeline, CLI, Evaluator -->
+  <rect x="24" y="196" width="260" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="154" y="220" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">Public Python SDK</text>
+  <text x="154" y="242" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#94a3b8">SuperResolution • ImageDenoiser</text>
+  <text x="154" y="260" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#94a3b8">ImageDeblurrer • RestorationPipeline</text>
+
+  <rect x="310" y="196" width="260" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="440" y="220" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">CLI (pixelrestore)</text>
+  <text x="440" y="242" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#94a3b8">inspect • degrade • train • resume</text>
+  <text x="440" y="260" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#94a3b8">upscale • denoise • deblur • benchmark</text>
+
+  <rect x="596" y="196" width="260" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="726" y="220" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">Quality &amp; Benchmark Engine</text>
+  <text x="726" y="242" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#94a3b8">Protocol-Locked PSNR / SSIM / MAE</text>
+  <text x="726" y="260" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#94a3b8">P50/P95 Latency • RAM/VRAM • CSV/PNG</text>
+</svg>

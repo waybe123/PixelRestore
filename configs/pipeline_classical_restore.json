@@ -1,0 +1,11 @@
+{
+  "device": "auto",
+  "tiled": true,
+  "tile_size": 256,
+  "overlap": 24,
+  "stages": [
+    {"type": "classical_denoise", "method": "bilateral", "kernel_size": 5, "strength": 0.8},
+    {"type": "classical_sr", "scale": 2, "method": "bicubic"},
+    {"type": "unsharp_mask", "sigma": 1.0, "amount": 0.3}
+  ]
+}
